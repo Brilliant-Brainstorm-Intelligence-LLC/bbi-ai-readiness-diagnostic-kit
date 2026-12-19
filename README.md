@@ -57,9 +57,9 @@ python -m unittest discover -s tests -v
 ## Example output
 
 ```text
-Overall score: 69.2 / 100
-Readiness band: CONDITIONAL
-Recommendation: Proceed only with a bounded discovery or prototype phase.
+Overall score: 67.0 / 100
+Readiness band: DISCOVERY
+Recommendation: Limit work to discovery, evidence collection, or prototype validation.
 ```
 
 Scores are decision aids, not certifications, guarantees, or substitutes for legal, security, financial, privacy, accessibility, or domain review.
