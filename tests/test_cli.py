@@ -11,6 +11,16 @@ from bbi_ai_readiness.cli import main
 
 
 class CliTests(unittest.TestCase):
+    def test_readme_example_matches_sample_cli_output(self):
+        root = Path(__file__).resolve().parents[1]
+        sample = root / "examples" / "sample-assessment.json"
+        readme = (root / "README.md").read_text(encoding="utf-8")
+        stdout = io.StringIO()
+        with mock.patch("sys.argv", ["bbi-ai-readiness", str(sample)]):
+            with mock.patch("sys.stdout", stdout):
+                self.assertEqual(main(), 0)
+        self.assertIn(f"```text\n{stdout.getvalue()}```", readme)
+
     def test_cli_prints_console_summary(self):
         with tempfile.TemporaryDirectory() as tmp:
             assessment = Path(tmp) / "assessment.json"
